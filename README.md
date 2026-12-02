@@ -1,0 +1,2 @@
+# aupschoolkunnumkai
+aups kunnumkai website
