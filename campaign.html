@@ -21,6 +21,19 @@ button.secondary{background:#e9eee7;color:var(--green)}button:disabled{opacity:.
 .hint{font-size:13px;color:var(--muted);margin:10px 0 0}.status{font-size:13px;color:#9a4a22;min-height:20px;margin:8px 0}
 footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
 @media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{margin:22px auto 35px}.panel{padding:15px}.preview{min-height:220px}canvas{max-height:none}}
+/* Modern campaign page */
+body{background:#f7f6ef;letter-spacing:-.01em}
+header{padding:14px max(18px,calc((100% - 1050px)/2));box-shadow:0 8px 25px #001d1517}
+.wrap{margin:42px auto 65px}
+h1{letter-spacing:-.045em;font-size:clamp(34px,5vw,54px)}
+.lead{line-height:1.8;font-size:16px;max-width:760px}
+.panel{border-radius:24px;padding:22px;box-shadow:0 12px 34px #173f3210;border-color:#e5e9e1}
+.preview{border-radius:18px;background:#edf3ed}
+button{border-radius:15px;min-height:48px;transition:transform .18s}
+button:active{transform:scale(.98)}
+input[type=file]{border-radius:14px;background:#f8faf6}
+input[type=range]{accent-color:#07513d}
+@media(max-width:760px){.wrap{margin:25px auto 40px}.panel{padding:15px;border-radius:19px}}
 </style>
 </head>
 <body>
