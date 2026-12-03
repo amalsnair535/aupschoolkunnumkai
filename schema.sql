@@ -32,6 +32,25 @@ create policy "admins manage resources" on public.resources for all using(public
 create policy "admins manage gallery" on public.gallery for all using(public.is_site_admin()) with check(public.is_site_admin());
 -- Admin list is readable only by the matching user; do not expose admin membership publicly.
 create policy "admin reads own membership" on public.site_admins for select using(user_id=auth.uid());
+
+-- Homepage carousel slides (managed by staff)
+create table if not exists public.carousel_slides (
+ id uuid primary key default gen_random_uuid(),
+ headline text not null,
+ content text not null default '',
+ image_url text not null,
+ storage_path text,
+ created_at timestamptz not null default now()
+);
+alter table public.carousel_slides enable row level security;
+drop policy if exists "public read carousel slides" on public.carousel_slides;
+create policy "public read carousel slides" on public.carousel_slides for select using(true);
+drop policy if exists "admins manage carousel slides" on public.carousel_slides;
+create policy "admins manage carousel slides" on public.carousel_slides for all using(public.is_site_admin()) with check(public.is_site_admin());
+
+-- Optional storage_path records which uploaded PDF belongs to each resource.
+alter table public.resources add column if not exists storage_path text;
+
 -- Storage bucket: create it in dashboard as public bucket named school-gallery.
 -- Storage RLS policies (bucket should be created before these):
 create policy "public view school gallery" on storage.objects for select using(bucket_id='school-gallery');
