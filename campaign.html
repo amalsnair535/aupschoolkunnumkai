@@ -65,16 +65,16 @@ input[type=range]{accent-color:#07513d}
 <footer>© AUP School Kunnumkai · Golden Jubilee 1976–2026</footer>
 <script>
 const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d'),photoInput=document.getElementById('photo'),addPhoto=document.getElementById('addPhoto'),zoomInput=document.getElementById('zoom'),download=document.getElementById('download'),share=document.getElementById('share'),status=document.getElementById('status');
-const frame=new Image();frame.src='images/golden-jubilee-frame.webp';
+const frame=new Image();frame.onload=()=>{draw();status.textContent='Golden Jubilee frame loaded.';};frame.onerror=()=>{status.textContent='Could not load the Golden Jubilee frame. Please refresh the page.';};frame.src=new URL('./images/golden-jubilee-frame.webp',document.baseURI).href;
 let photo=null,scale=1,base=1,offsetX=0,offsetY=0,drag=null;
 const canDrag=true;
 // Photo movement is captured only when the gesture starts on the preview canvas.
 // The rest of the page keeps normal touch scrolling.
 function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f7f5e9';ctx.fillRect(0,0,canvas.width,canvas.height);
 if(photo){const cover=Math.max(canvas.width/photo.width,canvas.height/photo.height);base=cover;const w=photo.width*base*scale,h=photo.height*base*scale;ctx.save();ctx.beginPath();ctx.arc(canvas.width*.47,canvas.height*.49,canvas.width*.385,0,Math.PI*2);ctx.clip();ctx.drawImage(photo,(canvas.width-w)/2+offsetX,(canvas.height-h)/2+offsetY,w,h);ctx.restore();}
-if(frame.complete&&frame.naturalWidth)ctx.drawImage(frame,0,0,canvas.width,canvas.height);
+if(frame.complete&&frame.naturalWidth>0)ctx.drawImage(frame,0,0,canvas.width,canvas.height);
 }
-frame.onload=draw;frame.onerror=()=>{status.textContent='The campaign frame image has not been added to the website yet.';};
+
 photoInput.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){status.textContent='Please choose an image file.';return;}if(f.size>15*1024*1024){status.textContent='Please choose an image under 15 MB.';return;}const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{photo=img;addPhoto.hidden=true;scale=1;offsetX=0;offsetY=0;zoomInput.value='1';download.disabled=false;share.disabled=false;status.textContent='Photo ready. Drag directly on the preview to reposition; use zoom to resize.';draw();URL.revokeObjectURL(url)};img.onerror=()=>status.textContent='Could not open that image.';img.src=url;});
 zoomInput.addEventListener('input',()=>{scale=Number(zoomInput.value);draw()});
 document.getElementById('center').onclick=()=>{scale=1;offsetX=0;offsetY=0;zoomInput.value='1';draw()};
