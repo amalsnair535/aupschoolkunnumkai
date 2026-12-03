@@ -11,3 +11,4 @@ A redesigned responsive school website with Supabase-backed notices, class resou
 - `SETUP.md`: deployment/setup instructions
 
 Deploy these files together to a static HTTPS hosting service. Do not use a Supabase service-role/secret key in the website.
+AUP School Kunnumkai — Official School Website
