@@ -70,6 +70,79 @@
   .section-head h2{font-size:31px}
   .admin-session-bar{top:66px}
 }
+/* Modern school identity refresh */
+:root{--green:#07513d;--deep:#032d24;--leaf:#187253;--cream:#f7f6ef;--paper:#fff;--gold:#d9b45b;--ink:#142b23;--muted:#68786f;--line:#e5e9e1;--soft:#edf3ed;--radius:24px}
+body{background:var(--cream);letter-spacing:-.012em}
+.topbar{padding:8px 0;background:#02271f;font-size:12px;letter-spacing:.04em}
+.header{box-shadow:0 8px 30px #001d1517;backdrop-filter:blur(14px)}
+.navwrap{min-height:82px}
+.brand{gap:14px}.crest{width:52px;height:52px;border:2px solid #e7d18b;box-shadow:0 3px 12px #0002}
+.brandtext strong{font-size:16px;letter-spacing:.07em}.brandtext small{font-size:10px;letter-spacing:.16em}
+.navlinks{gap:clamp(12px,1.8vw,25px)}.navlinks a{font-size:13px;letter-spacing:.01em}
+.navlinks a:hover{color:#f0d27c}
+.hero-grid{min-height:590px}
+.school-carousel,.school-carousel .carousel-slide{height:590px}
+.school-carousel{overflow:hidden}
+.school-carousel .carousel-slide{transition:opacity 1s ease;transform:scale(1.015)}
+.school-carousel:after{background:linear-gradient(90deg,#021e17e8 0%,#052d22b5 42%,#052d2240 78%,#052d2210 100%),linear-gradient(0deg,#031e1760,transparent 48%)}
+.hero-grid>div:first-child{left:max(5%,calc((100% - 1180px)/2));bottom:76px;width:min(650px,88%)}
+.hero-grid>div:first-child h1{font-size:clamp(48px,6.2vw,84px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}
+.hero-grid>div:first-child p{font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:#f0f5f0;max-width:530px}
+.hero-grid>div:first-child .actions{gap:12px;margin:26px 0 18px}
+.hero-grid>div:first-child .actions button{min-height:50px;padding:13px 22px;box-shadow:0 8px 24px #001d1530}
+.hero-grid>div:first-child .actions button.secondary{background:#f8f8ef;color:var(--deep)}
+.hero-grid>div:first-child .pill{padding:9px 14px;border-color:#ffffff70;letter-spacing:.04em}
+.carousel-arrow{width:46px;height:46px;box-shadow:0 5px 18px #0002}
+.carousel-dots{bottom:25px}
+.quicklinks{padding:26px 0 24px;gap:16px}
+.quickcard{min-height:104px;padding:22px;border-radius:20px;box-shadow:0 8px 24px #173f3210;transition:transform .22s,box-shadow .22s,border-color .22s}
+.quickcard:hover{transform:translateY(-5px);box-shadow:0 14px 30px #173f3218;border-color:#cbd9cd}
+.quickcard .qicon{width:48px;height:48px;display:grid;place-items:center;background:#eef4ec;border-radius:15px;font-size:25px}
+.quickcard strong{font-size:17px;letter-spacing:-.02em}.quickcard small{font-size:12px}
+.jubilee-banner{padding:34px 42px;border-radius:28px;box-shadow:0 16px 36px #053b2c20;position:relative}
+.jubilee-banner:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #e5bd5540;border-radius:50%;right:22%;top:-145px;pointer-events:none}
+.jubilee-banner a{background:#e5bd55;color:#173b2d;border:0;transition:transform .2s}
+.jubilee-banner a:hover{transform:translateY(-2px)}
+.section{padding:82px 0}
+.section-head{max-width:760px;margin-bottom:38px}
+.section-head h2{font-size:clamp(34px,4.5vw,54px);letter-spacing:-.04em}
+.section-head p{font-size:16px;line-height:1.8}
+.eyebrow{letter-spacing:.14em}
+.value-card,.class-card,.notice-card,.contact-card{border-radius:22px;box-shadow:0 8px 24px #173f3209;transition:transform .2s,box-shadow .2s}
+.value-card:hover,.class-card:hover,.notice-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #173f3215}
+.value-card{padding:30px}.class-card{padding:28px}
+.notice-card{padding:25px}.notice-card h3{letter-spacing:-.025em}
+.gallery{gap:18px}.gallery-item{border-radius:22px;box-shadow:0 8px 24px #173f3212}
+.gallery-item .media-image,.gallery-item .media-video{border-radius:0}
+.install-strip{border:1px solid #e0e8df;border-radius:22px}
+.footer{padding:65px 0 28px}
+.admin-section{padding-top:65px!important}
+.admin-box{border-radius:24px;box-shadow:0 12px 36px #173f320c}
+button,.view-all{transition:transform .18s,filter .18s,background .18s}
+button:active,.view-all:active{transform:scale(.98)}
+@media(max-width:900px){.navwrap{min-height:72px}.hero-grid{min-height:510px}.school-carousel,.school-carousel .carousel-slide{height:510px}.hero-grid>div:first-child{bottom:58px}.section{padding:64px 0}}
+@media(max-width:600px){
+.topbar{padding:6px 0;font-size:11px}
+.navwrap{min-height:66px}.crest{width:40px;height:40px}
+.hero-grid{min-height:560px}.school-carousel,.school-carousel .carousel-slide{height:560px}
+.school-carousel .carousel-slide{transform:none;object-position:center}
+.school-carousel:after{background:linear-gradient(180deg,#021e1760 0%,#031e176b 36%,#031e17e8 100%)}
+.hero-grid>div:first-child{left:5%;top:34px;bottom:auto;width:90%}
+.hero-grid>div:first-child h1{font-size:clamp(42px,11vw,52px);line-height:1.02;margin:17px 0 13px}
+.hero-grid>div:first-child p{font-size:15px;line-height:1.65}
+.hero-grid>div:first-child .actions{gap:10px;margin:20px 0 15px}
+.hero-grid>div:first-child .actions button{min-height:52px;border-radius:16px}
+.hero-grid>div:first-child .pill{font-size:10px}
+.quicklinks{padding:18px 0 12px;gap:10px}
+.quickcard{min-height:94px;padding:13px 11px;border-radius:17px;gap:9px}
+.quickcard .qicon{width:34px;height:34px;border-radius:11px;font-size:19px}
+.quickcard strong{font-size:13px}.quickcard small{font-size:10px}
+.jubilee-banner{margin:14px auto 25px;padding:22px 18px;border-radius:21px}
+.section{padding:48px 0}.section-head{margin-bottom:24px}
+.section-head h2{font-size:34px}.section-head p{font-size:14px}
+.value-card,.class-card,.notice-card,.contact-card{border-radius:18px}
+.gallery{gap:12px}
+}
 </style></head><body>
 <div class="topbar"><div class="container"><span>📍 Kunnumkai, Kerala</span><span>Celebrating a legacy of learning · 1976–2026</span></div></div>
 <header class="header"><div class="container navwrap"><a class="brand" href="#home"><div class="crest"><img src="school-logo.jpg" alt="AUP School Kunnumkai logo"></div><div class="brandtext"><strong>AUP SCHOOL</strong><small>KUNNUMKAI</small></div></a><nav class="navlinks"><a href="#about">Our School</a><a href="#learning">Learning Hub</a><a href="#notices">Notices</a><a href="#gallery">Gallery</a><a href="#journey">Our Journey</a><a href="#jubilee">Golden Jubilee</a></nav><div class="navactions"><button class="outline" id="installBtn" hidden>Install App</button><button class="secondary menuBtn" id="menuBtn" aria-label="Open menu">☰</button></div></div><div class="mobile-menu" id="mobileMenu"><a href="#about">Our School</a><a href="#learning">Learning Hub</a><a href="#notices">Notices</a><a href="#gallery">Gallery</a><a href="#journey">Our Journey</a><a href="#jubilee">Golden Jubilee</a><a href="#contact">Contact</a></div></header>
