@@ -65,3 +65,21 @@ alter table public.notices add column if not exists storage_path text;
 alter table public.gallery add column if not exists media_url text;
 alter table public.gallery add column if not exists media_type text not null default 'image';
 alter table public.gallery alter column image_url drop not null;
+
+
+-- Golden Jubilee content collection. Run this migration in Supabase SQL Editor.
+create table if not exists public.jubilee_items (
+ id uuid primary key default gen_random_uuid(),
+ item_type text not null check(item_type in ('video','image','notice','text')),
+ title text not null default '',
+ body text not null default '',
+ media_url text,
+ media_type text,
+ storage_path text,
+ created_at timestamptz not null default now()
+);
+alter table public.jubilee_items enable row level security;
+drop policy if exists "public read jubilee items" on public.jubilee_items;
+create policy "public read jubilee items" on public.jubilee_items for select using(true);
+drop policy if exists "admins manage jubilee items" on public.jubilee_items;
+create policy "admins manage jubilee items" on public.jubilee_items for all using(public.is_site_admin()) with check(public.is_site_admin());
