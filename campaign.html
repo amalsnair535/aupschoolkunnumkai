@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#064333">
+<title>Golden Jubilee Photo Campaign · AUP School Kunnumkai</title>
+<style>
+:root{--green:#064333;--deep:#032f25;--cream:#faf7f0;--gold:#e5bd55;--ink:#142a22;--muted:#67766e}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--deep);color:#fff;padding:15px max(18px,calc((100% - 1050px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+header a{color:white;text-decoration:none;font-weight:700}.wrap{width:min(1050px,92%);margin:28px auto 55px}
+h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px;color:var(--green)}
+.lead{color:var(--muted);margin:0 0 24px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:25px;align-items:start}
+.panel{background:#fff;border:1px solid #e7e5dc;border-radius:22px;padding:20px;box-shadow:0 8px 24px #00000008}
+.preview{background:#e9eee7;border-radius:16px;overflow:hidden;display:grid;place-items:center;min-height:300px}
+canvas{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;touch-action:none}
+label{display:block;font-weight:700;margin:15px 0 7px}input[type=file]{width:100%;padding:12px;border:1px dashed #9eaa9e;border-radius:12px;background:#f8faf6}
+input[type=range]{width:100%;accent-color:var(--green)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button{border:0;border-radius:100px;padding:13px 18px;background:var(--green);color:white;font-weight:750;font-size:15px;cursor:pointer;width:100%;margin-top:14px}
+button.secondary{background:#e9eee7;color:var(--green)}button:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:var(--muted);margin:10px 0 0}.status{font-size:13px;color:#9a4a22;min-height:20px;margin:8px 0}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr}.wrap{margin:22px auto 35px}.panel{padding:15px}.preview{min-height:220px}canvas{max-height:none}}
+</style>
+</head>
+<body>
+<header><a href="./">← AUP SCHOOL KUNNUMKAI</a><span>GOLDEN JUBILEE · 1976–2026</span></header>
+<main class="wrap">
+<h1>Create your Golden Jubilee photo</h1>
+<p class="lead">Add your photograph to the school's official campaign frame, adjust it, then download and share your jubilee profile picture.</p>
+<div class="layout">
+<section class="panel">
+<div class="preview"><canvas id="preview" width="1086" height="1448" aria-label="Golden Jubilee photo preview"></canvas></div>
+<p class="hint">Tip: drag the photo inside the frame to reposition it. Pinch to zoom on touchscreens, or use the zoom slider.</p>
+</section>
+<section class="panel">
+<label for="photo">1. Choose your photograph</label>
+<input id="photo" type="file" accept="image/*">
+<div class="controls">
+<div><label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></div>
+<div><label for="fit">Photo position</label><button class="secondary" id="center" type="button" style="margin-top:0">Reset position</button></div>
+</div>
+<p class="status" id="status" role="status"></p>
+<button id="download" disabled type="button">Download campaign photo (PNG)</button>
+<button id="share" class="secondary" disabled type="button">Share on WhatsApp</button>
+<p class="hint">Your photograph stays on your device. It is not uploaded to the school website.</p>
+</section>
+</div>
+</main>
+<footer>© AUP School Kunnumkai · Golden Jubilee 1976–2026</footer>
+<script>
+const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d'),photoInput=document.getElementById('photo'),zoomInput=document.getElementById('zoom'),download=document.getElementById('download'),share=document.getElementById('share'),status=document.getElementById('status');
+const frame=new Image();frame.src='images/golden-jubilee-frame.webp';
+let photo=null,scale=1,base=1,offsetX=0,offsetY=0,drag=null;
+function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f7f5e9';ctx.fillRect(0,0,canvas.width,canvas.height);
+if(photo){const cover=Math.max(canvas.width/photo.width,canvas.height/photo.height);base=cover;const w=photo.width*base*scale,h=photo.height*base*scale;ctx.save();ctx.beginPath();ctx.arc(canvas.width*.47,canvas.height*.49,canvas.width*.385,0,Math.PI*2);ctx.clip();ctx.drawImage(photo,(canvas.width-w)/2+offsetX,(canvas.height-h)/2+offsetY,w,h);ctx.restore();}
+if(frame.complete&&frame.naturalWidth)ctx.drawImage(frame,0,0,canvas.width,canvas.height);
+}
+frame.onload=draw;frame.onerror=()=>{status.textContent='The campaign frame image has not been added to the website yet.';};
+photoInput.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){status.textContent='Please choose an image file.';return;}if(f.size>15*1024*1024){status.textContent='Please choose an image under 15 MB.';return;}const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{photo=img;scale=1;offsetX=0;offsetY=0;zoomInput.value='1';download.disabled=false;share.disabled=false;status.textContent='Photo ready. Drag to position and adjust zoom.';draw();URL.revokeObjectURL(url)};img.onerror=()=>status.textContent='Could not open that image.';img.src=url;});
+zoomInput.addEventListener('input',()=>{scale=Number(zoomInput.value);draw()});
+document.getElementById('center').onclick=()=>{scale=1;offsetX=0;offsetY=0;zoomInput.value='1';draw()};
+function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
+canvas.addEventListener('pointerdown',e=>{if(!photo)return;drag=point(e);canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointermove',e=>{if(!drag||!photo)return;const p=point(e);offsetX+=p.x-drag.x;offsetY+=p.y-drag.y;drag=p;draw()});
+canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
+function blob(){return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
+download.onclick=async()=>{const b=await blob();if(!b){status.textContent='Could not create the image. Please try again.';return;}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='AUP-Kunnumkai-Golden-Jubilee.png';a.click();URL.revokeObjectURL(a.href)};
+share.onclick=async()=>{const b=await blob();if(!b)return;const file=new File([b],'AUP-Kunnumkai-Golden-Jubilee.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'AUP School Kunnumkai Golden Jubilee'});return}catch(e){}}window.open('https://wa.me/?text='+encodeURIComponent('I am celebrating the Golden Jubilee of AUP School Kunnumkai · 1976–2026!'),'_blank','noopener');status.textContent='Download the image first, then attach it in WhatsApp.'};
+draw();
+</script>
+</body></html>
