@@ -12,7 +12,9 @@ header a{color:white;text-decoration:none;font-weight:700}.wrap{width:min(1050px
 h1{font-family:Georgia,serif;font-size:clamp(30px,5vw,48px);line-height:1.1;margin:0 0 8px;color:var(--green)}
 .lead{color:var(--muted);margin:0 0 24px}.layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:25px;align-items:start}
 .panel{background:#fff;border:1px solid #e7e5dc;border-radius:22px;padding:20px;box-shadow:0 8px 24px #00000008}
-.preview{position:relative;background:#e9eee7;border-radius:16px;overflow:hidden;display:grid;place-items:center;min-height:300px}\n.add-photo-overlay{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;min-width:170px;margin:0;padding:13px 22px;border:2px solid #fff;background:var(--green);color:#fff;box-shadow:0 5px 22px #001d1540;border-radius:100px;font-weight:800;white-space:nowrap}\n.add-photo-overlay[hidden]{display:none}
+.preview{position:relative;background:#e9eee7;border-radius:16px;overflow:hidden;display:grid;place-items:center;min-height:300px}
+.add-photo-overlay{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:auto;min-width:170px;margin:0;padding:13px 22px;border:2px solid #fff;background:var(--green);color:#fff;box-shadow:0 5px 22px #001d1540;border-radius:100px;font-weight:800;white-space:nowrap}
+.add-photo-overlay[hidden]{display:none}.add-photo-overlay{display:block;text-align:center;margin:0}
 canvas{display:block;width:100%;height:auto;max-height:72vh;object-fit:contain;touch-action:none;cursor:grab} canvas:active{cursor:grabbing}
 label{display:block;font-weight:700;margin:15px 0 7px}input[type=file]{width:100%;padding:12px;border:1px dashed #9eaa9e;border-radius:12px;background:#f8faf6}
 input[type=range]{width:100%;accent-color:var(--green)}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}
@@ -43,7 +45,7 @@ input[type=range]{accent-color:#07513d}
 <p class="lead">Add your photograph to the school's official campaign frame, adjust it, then download and share your jubilee profile picture.</p>
 <div class="layout">
 <section class="panel">
-<div class="preview"><canvas id="preview" width="1086" height="1448" aria-label="Golden Jubilee photo preview"></canvas><button class="add-photo-overlay" id="addPhoto" type="button">＋ Add your photo</button></div>
+<div class="preview"><canvas id="preview" width="1086" height="1448" aria-label="Golden Jubilee photo preview"></canvas><label class="add-photo-overlay" id="addPhoto" for="photo">＋ Add your photo</label></div>
 <p class="hint">Your photo is automatically placed in the frame. Use the zoom control if you want to adjust its size.</p>
 </section>
 <section class="panel">
@@ -62,7 +64,7 @@ input[type=range]{accent-color:#07513d}
 </main>
 <footer>© AUP School Kunnumkai · Golden Jubilee 1976–2026</footer>
 <script>
-const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d'),photoInput=document.getElementById('photo'),addPhoto=document.getElementById('addPhoto'),zoomInput=document.getElementById('zoom'),download=document.getElementById('download'),share=document.getElementById('share'),status=document.getElementById('status');\naddPhoto.addEventListener('click',()=>photoInput.click());
+const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d'),photoInput=document.getElementById('photo'),addPhoto=document.getElementById('addPhoto'),zoomInput=document.getElementById('zoom'),download=document.getElementById('download'),share=document.getElementById('share'),status=document.getElementById('status');
 const frame=new Image();frame.src='images/golden-jubilee-frame.webp';
 let photo=null,scale=1,base=1,offsetX=0,offsetY=0,drag=null;
 const canDrag=true;
