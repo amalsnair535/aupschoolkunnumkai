@@ -31,14 +31,14 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
 <div class="layout">
 <section class="panel">
 <div class="preview"><canvas id="preview" width="1086" height="1448" aria-label="Golden Jubilee photo preview"></canvas></div>
-<p class="hint">On phones, normal page scrolling stays enabled. Turn on photo positioning only when you want to move your picture.</p><button class="secondary" id="moveToggle" type="button" style="margin-top:10px">Enable photo positioning</button>
+<p class="hint">Your photo is automatically placed in the frame. Use the zoom control if you want to adjust its size.</p>
 </section>
 <section class="panel">
 <label for="photo">1. Choose your photograph</label>
 <input id="photo" type="file" accept="image/*">
 <div class="controls">
 <div><label for="zoom">Zoom</label><input id="zoom" type="range" min="1" max="3" step=".01" value="1"></div>
-<div><label for="fit">Photo position</label><button class="secondary" id="center" type="button" style="margin-top:0">Reset position</button></div>
+<div><label for="fit">Photo adjustment</label><button class="secondary" id="center" type="button" style="margin-top:0">Reset photo</button></div>
 </div>
 <p class="status" id="status" role="status"></p>
 <button id="download" disabled type="button">Download campaign photo (PNG)</button>
@@ -52,25 +52,18 @@ footer{text-align:center;padding:20px;color:var(--muted);font-size:13px}
 const canvas=document.getElementById('preview'),ctx=canvas.getContext('2d'),photoInput=document.getElementById('photo'),zoomInput=document.getElementById('zoom'),download=document.getElementById('download'),share=document.getElementById('share'),status=document.getElementById('status');
 const frame=new Image();frame.src='images/golden-jubilee-frame.webp';
 let photo=null,scale=1,base=1,offsetX=0,offsetY=0,drag=null;
-const moveToggle=document.getElementById('moveToggle');
-let moveMode=window.matchMedia('(pointer:fine)').matches;
-function setMoveMode(on){
-  moveMode=on;
-  canvas.style.touchAction=on?'none':'pan-y';
-  moveToggle.textContent=on?'Photo positioning enabled · tap to finish':'Enable photo positioning';
-}
-setMoveMode(moveMode);
-moveToggle.addEventListener('click',()=>setMoveMode(!moveMode));
+const canDrag=window.matchMedia('(pointer:fine)').matches;
+canvas.style.touchAction='pan-y';
 function draw(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle='#f7f5e9';ctx.fillRect(0,0,canvas.width,canvas.height);
 if(photo){const cover=Math.max(canvas.width/photo.width,canvas.height/photo.height);base=cover;const w=photo.width*base*scale,h=photo.height*base*scale;ctx.save();ctx.beginPath();ctx.arc(canvas.width*.47,canvas.height*.49,canvas.width*.385,0,Math.PI*2);ctx.clip();ctx.drawImage(photo,(canvas.width-w)/2+offsetX,(canvas.height-h)/2+offsetY,w,h);ctx.restore();}
 if(frame.complete&&frame.naturalWidth)ctx.drawImage(frame,0,0,canvas.width,canvas.height);
 }
 frame.onload=draw;frame.onerror=()=>{status.textContent='The campaign frame image has not been added to the website yet.';};
-photoInput.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){status.textContent='Please choose an image file.';return;}if(f.size>15*1024*1024){status.textContent='Please choose an image under 15 MB.';return;}const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{photo=img;scale=1;offsetX=0;offsetY=0;zoomInput.value='1';download.disabled=false;share.disabled=false;status.textContent='Photo ready. Drag to position and adjust zoom.';draw();URL.revokeObjectURL(url)};img.onerror=()=>status.textContent='Could not open that image.';img.src=url;});
+photoInput.addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)return;if(!f.type.startsWith('image/')){status.textContent='Please choose an image file.';return;}if(f.size>15*1024*1024){status.textContent='Please choose an image under 15 MB.';return;}const url=URL.createObjectURL(f),img=new Image();img.onload=()=>{photo=img;scale=1;offsetX=0;offsetY=0;zoomInput.value='1';download.disabled=false;share.disabled=false;status.textContent=canDrag?'Photo ready. Adjust zoom or drag to position.':'Photo ready. Adjust the zoom if needed.';draw();URL.revokeObjectURL(url)};img.onerror=()=>status.textContent='Could not open that image.';img.src=url;});
 zoomInput.addEventListener('input',()=>{scale=Number(zoomInput.value);draw()});
 document.getElementById('center').onclick=()=>{scale=1;offsetX=0;offsetY=0;zoomInput.value='1';draw()};
 function point(e){const r=canvas.getBoundingClientRect();return{x:(e.clientX-r.left)*canvas.width/r.width,y:(e.clientY-r.top)*canvas.height/r.height}}
-canvas.addEventListener('pointerdown',e=>{if(!photo||!moveMode)return;drag=point(e);canvas.setPointerCapture(e.pointerId)});
+canvas.addEventListener('pointerdown',e=>{if(!photo||!canDrag)return;drag=point(e);canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!drag||!photo)return;const p=point(e);offsetX+=p.x-drag.x;offsetY+=p.y-drag.y;drag=p;draw()});
 canvas.addEventListener('pointerup',()=>drag=null);canvas.addEventListener('pointercancel',()=>drag=null);
 function blob(){return new Promise(resolve=>canvas.toBlob(resolve,'image/png'))}
