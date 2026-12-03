@@ -143,10 +143,58 @@ button:active,.view-all:active{transform:scale(.98)}
 .value-card,.class-card,.notice-card,.contact-card{border-radius:18px}
 .gallery{gap:12px}
 }
+
+/* Modern editorial redesign — live homepage */
+:root{--green:#07513d;--deep:#032d24;--leaf:#187253;--cream:#f7f6ef;--paper:#fff;--gold:#d9b45b;--ink:#142b23;--muted:#68786f;--line:#e5e9e1;--soft:#edf3ed;--radius:24px}
+body{background:var(--cream);letter-spacing:-.012em}
+.topbar{padding:8px 0;background:#02271f;font-size:12px;letter-spacing:.04em}
+.header{background:#fffdf8ed;color:var(--deep);box-shadow:0 8px 30px #001d1517;backdrop-filter:blur(14px);border-bottom:1px solid #e8e6dc}
+.navwrap{min-height:78px}
+.brand{color:var(--deep);gap:13px}.brandtext strong{font-size:15px;letter-spacing:.07em}.brandtext small{color:#68786f;font-size:10px;letter-spacing:.16em}
+.navlinks a{color:#344b40;font-size:13px}.navlinks a:hover{color:#98782f}
+.crest{width:52px;height:52px;min-width:52px;min-height:52px;border:2px solid #e7d18b;box-shadow:0 3px 12px #0002}
+.hero{background:var(--deep)}
+.hero-grid{min-height:590px}
+.school-carousel,.school-carousel .carousel-slide{height:590px}
+.school-carousel .carousel-slide{transition:opacity 1s ease;transform:scale(1.015)}
+.school-carousel:after{background:linear-gradient(90deg,#021e17e8 0%,#052d22b5 42%,#052d2240 78%,#052d2210 100%),linear-gradient(0deg,#031e1760,transparent 48%)}
+.hero-grid>div.hero-copy{left:max(5%,calc((100% - 1180px)/2));bottom:76px;width:min(650px,88%);color:#fff}
+.hero-copy .eyebrow{color:#e7c66c}.hero-copy h1{font-size:clamp(48px,6.2vw,84px);line-height:1.02;letter-spacing:-.055em;margin:18px 0;color:#fff}
+.hero-copy h1 em{font-style:normal;color:#f0d27c}
+.hero-copy p{font-size:clamp(16px,1.5vw,19px);line-height:1.7;color:#f0f5f0;max-width:530px}
+.hero-copy .actions{gap:12px;margin:26px 0 18px}
+.hero-copy .actions button{min-height:50px;padding:13px 22px;box-shadow:0 8px 24px #001d1530}
+.hero-copy .actions button.secondary{background:#f8f8ef;color:var(--deep)}
+.hero-copy .pill{padding:9px 14px;border-color:#ffffff70;letter-spacing:.04em}
+.carousel-arrow{width:46px;height:46px;box-shadow:0 5px 18px #0002}.carousel-dots{bottom:25px}
+.quicklinks{padding:26px 0 24px;gap:16px}
+.quickcard{min-height:104px;padding:20px;border-radius:20px;box-shadow:0 8px 24px #173f3210;transition:transform .22s,box-shadow .22s,border-color .22s}
+.quickcard:hover{transform:translateY(-4px);box-shadow:0 14px 30px #173f3218;border-color:#cbd9cd}
+.quickcard .qicon{width:48px;height:48px;display:grid;place-items:center;background:#eef4ec;border-radius:15px;font-size:25px}
+.quickcard strong{font-size:16px;letter-spacing:-.02em}.quickcard small{font-size:12px}
+.jubilee-banner{padding:34px 42px;border-radius:28px;box-shadow:0 16px 36px #053b2c20;position:relative;background:linear-gradient(120deg,#053b2c,#07513d)}
+.jubilee-banner:after{content:"";position:absolute;width:250px;height:250px;border:1px solid #e5bd5540;border-radius:50%;right:22%;top:-145px;pointer-events:none}
+.jubilee-banner a{background:#e5bd55;color:#173b2d;border:0;transition:transform .2s}.jubilee-banner a:hover{transform:translateY(-2px)}
+.section{padding:82px 0}
+.section-head{max-width:760px;margin-bottom:38px}
+.section-head h2{font-size:clamp(34px,4.5vw,54px);letter-spacing:-.04em}
+.section-head p{font-size:16px;line-height:1.8}
+.value-card,.class-card,.notice-card,.contact-card{border-radius:22px;box-shadow:0 8px 24px #173f3209;transition:transform .2s,box-shadow .2s}
+.value-card:hover,.class-card:hover,.notice-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #173f3215}
+.value-card{padding:30px}.class-card{padding:28px}.notice-card{padding:25px}
+.gallery{gap:18px}.gallery-item{border-radius:22px;box-shadow:0 8px 24px #173f3212}.gallery-item .media-image,.gallery-item .media-video{border-radius:0}
+.contact-card{padding:27px}.install-strip{border:1px solid #e0e8df;border-radius:22px}
+.footer{padding:65px 0 28px}
+.admin-section{padding-top:65px!important}.admin-box{border-radius:24px;box-shadow:0 12px 36px #173f320c}
+button,.view-all{transition:transform .18s,filter .18s,background .18s}
+button:active,.view-all:active{transform:scale(.98)}
+@media(max-width:900px){.navlinks{display:none}.menuBtn{display:block}.header .menuBtn{background:#edf3ed;color:#07513d}.mobile-menu{background:#fffdf8;border-color:#e5e9e1}.mobile-menu a{color:#173b2d}.hero-grid{min-height:500px}.school-carousel,.school-carousel .carousel-slide{height:500px}.hero-grid>div.hero-copy{bottom:55px}.quicklinks{grid-template-columns:repeat(2,1fr)}.jubilee-banner{flex-wrap:wrap;justify-content:flex-start}.journey{grid-template-columns:1fr 1fr}.contact-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.topbar{padding:5px 0;font-size:11px}.topbar .container{justify-content:center}.topbar .container span:last-child{display:none}.navwrap{min-height:66px;gap:8px}.crest{width:42px;min-width:42px;height:42px;min-height:42px}.brandtext strong{font-size:13px}.brandtext small{font-size:9px}.mobile-menu{top:66px}.hero-grid{min-height:500px}.school-carousel,.school-carousel .carousel-slide{height:500px}.school-carousel:after{background:linear-gradient(180deg,#031e1766 0%,#031e1760 35%,#031e17e8 100%)}.hero-grid>div.hero-copy{left:5%;top:28px;bottom:auto;width:90%}.hero-copy .eyebrow{font-size:10px;letter-spacing:.12em;line-height:1.6}.hero-copy h1{font-size:clamp(38px,10vw,46px);line-height:1.08;margin:18px 0 12px}.hero-copy p{font-size:15px;line-height:1.55;margin:0}.hero-copy .actions{display:grid;grid-template-columns:1fr;gap:10px;margin:18px 0 14px}.hero-copy .actions a{display:block;width:100%;text-decoration:none}.hero-copy .actions button{display:block;width:100%;min-height:48px;padding:12px 16px;font-size:14px}.hero-copy .pill{font-size:11px;padding:7px 11px}.carousel-arrow{display:none}.carousel-dots{bottom:15px}.quicklinks{padding:18px 0 10px;gap:10px}.quickcard{min-height:84px;padding:12px 10px;border-radius:16px;gap:9px}.quickcard .qicon{width:38px;height:38px;font-size:21px}.quickcard strong{font-size:14px}.quickcard small{font-size:10px}.jubilee-banner{margin:16px auto 28px;padding:22px 20px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 16px}.jubilee-num{font-size:58px}.jubilee-copy h2{font-size:25px;line-height:1.15}.jubilee-copy p{font-size:12px;line-height:1.45}.jubilee-banner a{grid-column:1/-1;text-align:center;white-space:normal;padding:11px 14px;font-size:13px}.section{padding:48px 0}.section-head{margin-bottom:22px}.section-head h2{font-size:32px}.values,.classes,.notice-grid,.gallery,.contact-grid{grid-template-columns:1fr}.journey{grid-template-columns:1fr 1fr}.value-card,.class-card,.notice-card,.contact-card{padding:19px}.install-strip{align-items:flex-start;flex-direction:column}.footgrid{grid-template-columns:1fr}.admin-box{padding:17px}.admin-session-bar{top:66px}}
+@media(max-width:380px){.hero-copy h1{font-size:36px}.quickcard{padding:10px 8px}.quickcard strong{font-size:13px}}
 </style></head><body>
 <div class="topbar"><div class="container"><span>📍 Kunnumkai, Kerala</span><span>Celebrating a legacy of learning · 1976–2026</span></div></div>
 <header class="header"><div class="container navwrap"><a class="brand" href="#home"><div class="crest"><img src="./school-logo.jpg?v=12" alt="AUP School Kunnumkai school emblem" width="96" height="96" loading="eager" decoding="async" fetchpriority="high"></div><div class="brandtext"><strong>AUP SCHOOL</strong><small>KUNNUMKAI</small></div></a><nav class="navlinks"><a href="#about">Our School</a><a href="#learning">Learning Hub</a><a href="#notices">Notices</a><a href="#gallery">Gallery</a><a href="#journey">Our Journey</a><a href="#jubilee">Golden Jubilee</a></nav><div class="navactions"><button class="outline" id="installBtn" hidden>Install App</button><button class="secondary menuBtn" id="menuBtn" aria-label="Open menu">☰</button></div></div><div class="mobile-menu" id="mobileMenu"><a href="#about">Our School</a><a href="#learning">Learning Hub</a><a href="#notices">Notices</a><a href="#gallery">Gallery</a><a href="#journey">Our Journey</a><a href="#jubilee">Golden Jubilee</a><a href="#contact">Contact</a></div></header>
-<main><section class="hero" id="home"><div class="hero-grid"><div><div class="eyebrow">A.U.P. School Kunnumkai · 1976–2026</div><h1>A Place to<br>Learn and Grow</h1><p>Nurturing young minds with values, knowledge and creativity for a brighter tomorrow.</p><div class="actions"><a href="#learning"><button>Explore Learning Hub ↗</button></a><a href="#about"><button class="secondary">Discover our school</button></a></div><div class="pill">A legacy built by generations</div></div><div class="hero-photo"><div class="school-carousel" id="schoolCarousel"><div id="carouselSlides"><img class="photo-main carousel-slide active" src="images/school-front.jpg" alt="AUP School Kunnumkai school building"></div><button class="carousel-arrow prev" aria-label="Previous photo" type="button">‹</button><button class="carousel-arrow next" aria-label="Next photo" type="button">›</button><div class="carousel-dots" id="carouselDots"><button class="active" aria-label="Photo 1"></button></div></div></div></div></section>
+<main><section class="hero" id="home"><div class="hero-grid"><div class="hero-copy"><div class="eyebrow">A.U.P. School Kunnumkai · Est. 1976</div><h1>A place to learn.<br><em>A future to grow.</em></h1><p>Rooted in our community. Inspired by every learner. Celebrating five decades of education, friendship and shared memories.</p><div class="actions"><a href="#learning"><button>Explore Learning Hub ↗</button></a><a href="#about"><button class="secondary">Discover our school</button></a></div><div class="pill">50 years · 1976—2026</div></div><div class="hero-photo"><div class="school-carousel" id="schoolCarousel"><div id="carouselSlides"><img class="photo-main carousel-slide active" src="images/school-front.jpg" alt="AUP School Kunnumkai school building"></div><button class="carousel-arrow prev" aria-label="Previous photo" type="button">‹</button><button class="carousel-arrow next" aria-label="Next photo" type="button">›</button><div class="carousel-dots" id="carouselDots"><button class="active" aria-label="Photo 1"></button></div></div></div></div></section>
 <section class="container quicklinks"><a class="quickcard" href="#notices"><span class="qicon">📣</span><span><strong>Notices</strong><small>Latest announcements</small></span></a><a class="quickcard" href="#learning"><span class="qicon">📖</span><span><strong>Learning Hub</strong><small>Classes 5, 6 and 7</small></span></a><a class="quickcard" href="#gallery"><span class="qicon">🖼️</span><span><strong>Gallery</strong><small>School moments</small></span></a><a class="quickcard" href="#about"><span class="qicon">👨‍👩‍👧‍👦</span><span><strong>About Us</strong><small>Our story and values</small></span></a></section>
 <section class="container jubilee-banner"><div class="jubilee-num">50</div><div class="jubilee-copy"><h2>Golden Jubilee</h2><p>Celebrating 50 Years of Learning, Service and Community</p></div><a href="#jubilee">Explore Golden Jubilee →</a></section>
 <section class="section white" id="jubilee"><div class="container"><div class="section-head"><div class="eyebrow">1976–2026 · 50 years</div><h2>Golden Jubilee Celebrations</h2><p>Felicitation moments, photographs, announcements and messages celebrating five decades of AUP School Kunnumkai.</p></div><div style="margin:0 0 24px"><a class="view-all" href="campaign.html">Create your Golden Jubilee photo ↗</a></div><div id="jubileeGrid" class="gallery"><p class="status">Golden Jubilee memories will appear here.</p></div><a id="jubileeMore" class="view-all hidden" href="archive.html?type=jubilee">View all Golden Jubilee updates →</a></div></section>
