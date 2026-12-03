@@ -36,11 +36,10 @@ button:active{transform:scale(.98)}
 input[type=file]{border-radius:14px;background:#f8faf6}
 input[type=range]{accent-color:#07513d}
 @media(max-width:760px){.wrap{margin:25px auto 40px}.panel{padding:15px;border-radius:19px}}
-.language-toggle{background:transparent;color:white;border:1px solid #ffffff80;padding:7px 12px;font-weight:700;border-radius:100px;cursor:pointer}
 </style>
 </head>
 <body>
-<header><a href="./">← AUP SCHOOL KUNNUMKAI</a><span style="display:flex;gap:10px;align-items:center"><span>GOLDEN JUBILEE · 1976–2026</span><button class="language-toggle" type="button" data-language-toggle>മലയാളം</button></span></header>
+<header><a href="./">← AUP SCHOOL KUNNUMKAI</a><span>GOLDEN JUBILEE · 1976–2026</span></header>
 <main class="wrap">
 <h1>Create your Golden Jubilee photo</h1>
 <p class="lead">Add your photograph to the school's official campaign frame, adjust it, then download and share your jubilee profile picture.</p>
@@ -88,4 +87,4 @@ download.onclick=async()=>{const b=await blob();if(!b){status.textContent='Could
 share.onclick=async()=>{const b=await blob();if(!b)return;const file=new File([b],'AUP-Kunnumkai-Golden-Jubilee.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'AUP School Kunnumkai Golden Jubilee'});return}catch(e){}}window.open('https://wa.me/?text='+encodeURIComponent('I am celebrating the Golden Jubilee of AUP School Kunnumkai · 1976–2026!'),'_blank','noopener');status.textContent='Download the image first, then attach it in WhatsApp.'};
 draw();
 </script>
-<script src="language.js"></script></body></html>
+</body></html>
