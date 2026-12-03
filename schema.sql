@@ -57,3 +57,11 @@ create policy "public view school gallery" on storage.objects for select using(b
 create policy "admins upload school gallery" on storage.objects for insert with check(bucket_id='school-gallery' and public.is_site_admin());
 create policy "admins update school gallery" on storage.objects for update using(bucket_id='school-gallery' and public.is_site_admin()) with check(bucket_id='school-gallery' and public.is_site_admin());
 create policy "admins delete school gallery" on storage.objects for delete using(bucket_id='school-gallery' and public.is_site_admin());
+
+-- Media attachments for notices and gallery (run this migration on an existing database).
+alter table public.notices add column if not exists media_url text;
+alter table public.notices add column if not exists media_type text;
+alter table public.notices add column if not exists storage_path text;
+alter table public.gallery add column if not exists media_url text;
+alter table public.gallery add column if not exists media_type text not null default 'image';
+alter table public.gallery alter column image_url drop not null;
