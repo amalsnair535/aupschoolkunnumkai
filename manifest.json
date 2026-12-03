@@ -10,9 +10,9 @@
   "orientation": "any",
   "icons": [
     {
-      "src": "school-logo.jpg",
-      "sizes": "256x256",
-      "type": "image/jpeg",
+      "src": "images/1796289473815.png",
+      "sizes": "512x512",
+      "type": "image/png",
       "purpose": "any"
     }
   ]
