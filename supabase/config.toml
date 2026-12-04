@@ -1,0 +1,4 @@
+[functions.school-push]
+# The function validates administrator JWTs itself for the send action.
+# Subscription registration is intentionally public and stores only browser push endpoints.
+verify_jwt = false
