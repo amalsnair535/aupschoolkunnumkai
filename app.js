@@ -45,11 +45,12 @@ function applySiteSettings(v){
  set('siteBrandName',siteSettings.school_name.replace(/\\s+KUNNUMKAI$/i,''));set('siteBrandLocation',siteSettings.location.split(',')[0].toUpperCase());
  set('siteJubileeYears',String(years));set('siteJubileeTitle',siteSettings.jubilee_title);set('siteJubileeSubtitle',siteSettings.jubilee_subtitle);
  set('footerSchoolName',siteSettings.school_name);set('footerJubileeLine',`${years} years of learning, community and hope. ${siteSettings.start_year}–${siteSettings.end_year}`);
- set('footerSchoolDetails',`Upper Primary · Classes ${(siteSettings.classes||[]).join(', ')}<br>${siteSettings.location}`);
+ set('footerSchoolDetails',`Upper Primary · Classes ${(siteSettings.classes||[]).join(', ')} · ${siteSettings.location}`);
  const phone=$('schoolPhoneLink'),email=$('schoolEmailLink');if(phone){phone.textContent=siteSettings.phone;phone.href='tel:'+siteSettings.phone.replace(/[^+0-9]/g,'')}if(email){email.textContent=siteSettings.email;email.href='mailto:'+siteSettings.email}
  const fields={setSchoolName:'school_name',setLocation:'location',setStartYear:'start_year',setEndYear:'end_year',setJubileeTitle:'jubilee_title',setJubileeSubtitle:'jubilee_subtitle',setPhone:'phone',setEmail:'email',setClasses:'classes'};
  for(const [id,key] of Object.entries(fields)){const el=$(id);if(el)el.value=key==='classes'?(siteSettings.classes||[]).join(', '):(siteSettings[key]??'')}
 }
+applySiteSettings(DEFAULT_SITE_SETTINGS);
 async function loadSiteSettings(){
  if(!sb)return;const {data,error}=await sb.from('site_settings').select('value').eq('key','homepage').maybeSingle();
  if(error){console.warn('Site settings unavailable. Run supabase/site-settings.sql:',error.message);return}
