@@ -1,11 +1,10 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from "./config.js";
+import { SUPABASE_URL, SUPABASE_ANON_KEY, VAPID_PUBLIC_KEY } from "./config.js";
 const configured=SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length>20;
 const sb=configured?createClient(SUPABASE_URL,SUPABASE_ANON_KEY):null;
 const $=id=>document.getElementById(id);let session=null,allNotices=[],allResources=[],allGallery=[],allCarousel=[],allJubilee=[];
 
 // Web Push subscriptions (visitors must opt in; permission is never requested automatically).
-import { VAPID_PUBLIC_KEY } from "./config.js";
 function decodeVapidKey(value){const pad='='.repeat((4-value.length%4)%4);const raw=atob((value+pad).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from([...raw].map(ch=>ch.charCodeAt(0)));}
 const notificationButton=$('enableNotifications'),notificationStatus=$('notificationStatus');
 async function enableNotifications(){
