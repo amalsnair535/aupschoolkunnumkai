@@ -42,3 +42,10 @@ The website includes an opt-in notification control and an Edge Function source 
 6. Publish a test notice from the staff dashboard. Users must tap **Enable notifications** on the website and grant browser permission first.
 
 The Edge Function verifies the signed-in administrator before sending. Subscriptions are stored server-side; the private VAPID key and service-role key are never placed in the website. Push is supported only by browsers/platforms that implement Web Push (including installed iOS Home Screen web apps on supported iOS versions).
+
+
+## Golden Jubilee campaign analytics
+1. Run the file supabase/campaign-analytics.sql in the Supabase SQL Editor.
+2. The campaign page records anonymous visits, photo downloads and share actions. A random browser identifier is stored locally to estimate unique browsers; it is not a name, email address or phone number.
+3. Sign in to the website staff dashboard and open Campaign Stats. Use Refresh statistics to update the totals.
+4. Photos are processed on the visitor's device and are not uploaded by campaign analytics.
